@@ -1,0 +1,800 @@
+:root {
+  --paper: #f7f6f2;
+  --surface: #ffffff;
+  --surface-soft: #efede6;
+  --ink: #141518;
+  --ink-muted: #525660;
+  --mark: #0e5a46;
+  --mark-soft: #e6f2ee;
+  --border: rgba(20, 21, 24, 0.12);
+  --squircle: 24px;
+  --button-color: #141518;
+  --button-text: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(64rem 34rem at 82% -6%, rgba(14, 90, 70, 0.08), transparent 65%),
+    radial-gradient(52rem 28rem at 12% 18%, rgba(255, 255, 255, 0.85), transparent 70%),
+    var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+.page-head {
+  border-bottom: 1px solid var(--border);
+}
+
+.ts-afterimage > .menu {
+  gap: 0.4rem 0.95rem;
+  font-size: clamp(0.95rem, 0.84rem + 0.2vw, 1.08rem);
+}
+
+.ts-afterimage > .menu > :is([rel~=home], [data-ts-home]) {
+  font-size: clamp(1.25rem, 1rem + 0.55vw, 1.65rem);
+  margin-inline-end: 0.5rem;
+}
+
+/* Override seam hero panels so screenshots remain legible without headline cropping */
+.ts-afterimage > .hero-frame {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--squircle);
+  padding: 0.65rem;
+  min-block-size: auto;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+}
+
+.ts-afterimage > .other.hero-frame {
+  background: #141518;
+  border-color: rgba(20, 21, 24, 0.25);
+}
+
+.seam-card {
+  margin: 0;
+  inline-size: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.ts-afterimage > .hero-frame .seam-card img {
+  position: static;
+  inline-size: 100%;
+  max-block-size: clamp(14rem, 29vw, 22rem);
+  block-size: auto;
+  object-fit: contain;
+  border-radius: 14px;
+}
+
+.ts-afterimage > .title {
+  font-size: clamp(1.75rem, 4.2vw, 4.6rem);
+  line-height: 1.05;
+}
+
+@media (max-width: 760px) {
+  .ts-afterimage > .title {
+    font-size: clamp(1.65rem, 7.6vw, 2.35rem);
+    line-height: 1.08;
+  }
+}
+
+.ts-afterimage > .context {
+  font-size: clamp(1rem, 1.25vw, 1.35rem);
+  color: var(--ink-muted);
+}
+
+/* Shared section typography */
+.section-heading,
+.shortlist-heading,
+.contact-identity h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.5rem, 3vw, 2.75rem);
+  line-height: 1.08;
+}
+
+.lead-note,
+.compare-caption {
+  margin: 0 0 1.25rem;
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+  max-inline-size: 48ch;
+}
+
+/* Piece 2: Selection list + Bento Grid */
+.selection-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.selection-list li {
+  padding: 0.95rem 1.05rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.selection-list strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.selection-list span {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.bento-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(170px, auto);
+  gap: 1rem;
+}
+
+.bento-tile {
+  margin: 0;
+  padding: 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.squircle-surface {
+  border-radius: var(--squircle);
+}
+
+.tile-wide {
+  grid-column: span 2;
+  background: #141518;
+  color: #f4f4f0;
+}
+
+.tile-tall {
+  grid-row: span 2;
+  background: #0d151d;
+  color: #eef4f7;
+}
+
+.tile-wide-light {
+  grid-column: span 2;
+}
+
+.bento-tile img {
+  inline-size: 100%;
+  max-block-size: 260px;
+  object-fit: contain;
+  border-radius: 14px;
+}
+
+.tile-tall img {
+  max-block-size: 460px;
+}
+
+.bento-tile figcaption {
+  font-size: 0.86rem;
+  color: inherit;
+  opacity: 0.88;
+}
+
+/* Piece 3: Reveal transition + interactive specimen */
+.reveal-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--squircle);
+  padding: 1rem;
+}
+
+[data-taste-shift="reveal"] {
+  --shift-ratio: 1.2;
+}
+
+[data-taste-shift="reveal"] .ts-scene {
+  background: #141518;
+  border-radius: 16px;
+}
+
+.compare-caption {
+  margin-top: 0.9rem;
+  margin-bottom: 0;
+}
+
+.specimen-shell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.15rem;
+  transition: border-radius 180ms ease, box-shadow 180ms ease;
+}
+
+.specimen-shell[data-shape="squircle"] {
+  border-radius: 24px;
+  box-shadow: 0 12px 28px rgba(20, 21, 24, 0.06);
+}
+
+.specimen-shell[data-shape="pill"] {
+  border-radius: 36px;
+  box-shadow: 0 8px 22px rgba(14, 90, 70, 0.08);
+}
+
+.specimen-shell[data-shape="flat2023"] {
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.specimen-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.specimen-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.shape-controls,
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.choice-btn,
+.filter-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  padding: 0.5rem 0.85rem;
+  min-block-size: 44px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.choice-btn[aria-pressed="true"],
+.filter-btn[aria-pressed="true"] {
+  background: var(--mark);
+  border-color: var(--mark);
+  color: #ffffff;
+}
+
+.specimen-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+.specimen-media {
+  background: #141518;
+  padding: 0.5rem;
+  border-radius: inherit;
+}
+
+.specimen-media img {
+  inline-size: 100%;
+  border-radius: 12px;
+}
+
+.specimen-copy h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+}
+
+.specimen-copy p {
+  margin: 0 0 0.9rem;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+.specimen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.demo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: border-radius 180ms ease;
+}
+
+.demo-btn.primary {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.demo-btn.secondary {
+  background: var(--surface-soft);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+
+.specimen-shell[data-shape="squircle"] .demo-btn {
+  border-radius: 12px;
+}
+
+.specimen-shell[data-shape="pill"] .demo-btn {
+  border-radius: 999px;
+}
+
+.specimen-shell[data-shape="flat2023"] .demo-btn {
+  border-radius: 3px;
+}
+
+/* Piece 4 & 5: Media framing */
+.framed-media,
+.vertical-frame {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--squircle);
+  padding: 0.9rem;
+}
+
+.framed-media.split-detail,
+.vertical-frame {
+  background: #0d151d;
+  color: #f4f4f0;
+}
+
+.framed-media img,
+.vertical-frame img {
+  inline-size: 100%;
+  max-block-size: 560px;
+  object-fit: contain;
+  border-radius: 14px;
+}
+
+.framed-media figcaption,
+.vertical-frame figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.vertical-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+/* Piece 6: Index + Validator Sandbox */
+.systems-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.deliverable-grid {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.deliverable-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--squircle);
+  padding: 1.15rem 1.25rem;
+}
+
+.deliverable-item[hidden] {
+  display: none;
+}
+
+.item-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin-bottom: 0.45rem;
+}
+
+.item-top h3 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.item-meta {
+  font-size: 0.85rem;
+  color: var(--mark);
+  font-weight: 600;
+}
+
+.deliverable-item p {
+  margin: 0 0 0.65rem;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+.inline-link {
+  color: var(--mark);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.item-note {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.sandbox-pane {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--squircle);
+  padding: 1.25rem;
+}
+
+.sandbox-head h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+}
+
+.sample-disclosure {
+  margin: 0 0 1rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.validator-form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.validator-form label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.validator-form select,
+.validator-form input {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.action-submit,
+.action-secondary {
+  min-block-size: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.action-submit {
+  border: 0;
+  background: var(--mark);
+  color: #ffffff;
+}
+
+.action-secondary {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.validator-output {
+  margin-top: 1rem;
+  background: #141518;
+  color: #edf1f0;
+  border-radius: 16px;
+  padding: 0.9rem;
+}
+
+.status-line {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  color: #9ed9c4;
+}
+
+.validator-output pre {
+  margin: 0;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+/* Piece 7: Role & Standards */
+.role-details {
+  max-inline-size: 62ch;
+}
+
+.facts-list {
+  display: grid;
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+}
+
+.facts-list > div {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1rem 1.15rem;
+}
+
+.facts-list dt {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.facts-list dd {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+/* Piece 8: Service Shortlist */
+.scope-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.scope-card {
+  appearance: none;
+  text-align: start;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--squircle);
+  padding: 1.1rem 1.2rem;
+  display: grid;
+  gap: 0.35rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.scope-card strong {
+  font-size: 1.05rem;
+}
+
+.scope-card span {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--mark);
+}
+
+.scope-card em {
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.scope-card[aria-pressed="true"] {
+  border-color: var(--mark);
+  background: var(--mark-soft);
+  box-shadow: inset 0 0 0 1px var(--mark);
+}
+
+.shortlist-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--squircle);
+  padding: 1rem 1.2rem;
+}
+
+.shortlist-summary p {
+  margin: 0;
+  max-inline-size: 46ch;
+}
+
+.ts-flow .ts-button {
+  display: inline-block;
+  padding: 0.82rem 1.35rem;
+  min-block-size: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Piece 9: Contact & Carryover */
+.contact-identity {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--squircle);
+  padding: 1rem;
+}
+
+.avatar-portrait {
+  inline-size: 88px;
+  block-size: 88px;
+  object-fit: cover;
+  border-radius: 18px;
+  flex: none;
+}
+
+.identity-meta h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.25rem;
+}
+
+.identity-meta p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.selected-carryover {
+  margin-top: 0.45rem !important;
+  color: var(--mark) !important;
+  font-weight: 600;
+}
+
+.channel-links {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.channel-links a {
+  color: var(--ink);
+  font-weight: 500;
+  text-underline-offset: 0.2em;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.copy-feedback {
+  font-size: 0.92rem;
+  color: var(--mark);
+  font-weight: 600;
+}
+
+.site-foot {
+  margin-top: clamp(3rem, 7vw, 6rem);
+  padding: 2rem clamp(1.25rem, 4vw, 6rem);
+  border-top: 1px solid var(--border);
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.site-foot p {
+  margin: 0;
+}
+
+.site-foot a {
+  color: inherit;
+}
+
+@media (max-width: 1024px) {
+  .ts-flow > .piece-9 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+      "work work work context context context"
+      "work work work action action action";
+  }
+  .contact-identity {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 960px) {
+  .specimen-copy {
+    order: -1;
+  }
+  .bento-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tile-wide,
+  .tile-wide-light,
+  .tile-tall {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+  .systems-workspace,
+  .specimen-preview,
+  .vertical-pair,
+  .scope-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .ts-flow > .piece-4,
+  .ts-flow > .piece-6,
+  .ts-flow > .piece-7,
+  .ts-flow > .piece-9 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ts-flow > .piece-4 {
+    grid-template-areas: "other" "work" "context";
+  }
+  .ts-flow > .piece-6 {
+    grid-template-areas: "heading" "records";
+  }
+  .ts-flow > .piece-7 {
+    grid-template-areas: "heading" "context";
+  }
+  .ts-flow > .piece-9 {
+    grid-template-areas: "work" "context" "action";
+  }
+  .bento-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .specimen-shell,
+  .demo-btn {
+    transition: none;
+  }
+}
